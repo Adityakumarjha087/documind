@@ -107,8 +107,19 @@ sequenceDiagram
 
 ## Screenshots
 
-All screenshots are from the seeded demo workspace running in the offline mode (no API keys).
-Regenerate them with `cd frontend && node scripts/screenshots.mjs` against a running stack.
+**Live app, light and dark theme.** The theme toggle (sun/moon) sits in the sidebar and on the sign-in page; it follows
+the OS setting until you pick one, and remembers your choice.
+
+| Light | Dark |
+|-------|------|
+| ![Chat with a cited answer and source preview, light theme](docs/screenshots/desktop-light.png) | ![Chat with a cited answer and source preview, dark theme](docs/screenshots/desktop-dark.png) |
+
+| Sign in | Mobile (390 px) |
+|---------|-----------------|
+| ![Sign-in page](docs/screenshots/login.png) | <img src="docs/screenshots/mobile.png" alt="Chat on a 390 px wide phone" width="260"> |
+
+The screenshots below are from the seeded demo workspace running in the offline mode (no API keys).
+Regenerate them with `cd frontend && node scripts/screenshots.mjs` against a running local stack.
 
 **Cited answers.** Each claim links to its source chunk, and the source preview shows the exact passage.
 
