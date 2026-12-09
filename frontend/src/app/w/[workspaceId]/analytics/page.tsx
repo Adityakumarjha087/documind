@@ -89,7 +89,7 @@ export default function AnalyticsPage({ params }: { params: Promise<{ workspaceI
                 {showTable ? "Hide" : "Show"} data table
               </button>
               {showTable && (
-                <div className="mt-2 overflow-x-auto rounded-lg border border-border bg-card">
+                <div className="relative mt-2 overflow-x-auto rounded-lg border border-border bg-card">
                   <table className="w-full text-sm tabular-nums">
                     <thead className="text-left text-muted-foreground">
                       <tr>

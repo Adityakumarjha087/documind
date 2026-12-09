@@ -95,7 +95,7 @@ export default function MembersPage({ params }: { params: Promise<{ workspaceId:
         ) : members.error ? (
           <ErrorState message={members.error.message} onRetry={() => members.refetch()} />
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-border bg-card">
+          <div className="relative overflow-x-auto rounded-lg border border-border bg-card">
             <table className="w-full text-sm">
               <thead className="border-b border-border text-left text-muted-foreground">
                 <tr>

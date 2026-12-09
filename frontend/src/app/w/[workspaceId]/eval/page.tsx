@@ -70,7 +70,7 @@ export default function EvalPage({ params }: { params: Promise<{ workspaceId: st
         title="Evaluation"
         description="RAGAS-style metrics (faithfulness, answer relevancy, context precision/recall) on a question set."
       />
-      <div className="grid gap-4 p-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 p-6 xl:grid-cols-3">
         {canAdmin(ws) && (
           <Card>
             <CardHeader>
@@ -128,7 +128,7 @@ export default function EvalPage({ params }: { params: Promise<{ workspaceId: st
       </div>
 
       {list.length > 0 && (
-        <div className="grid gap-4 px-6 pb-8 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 px-6 pb-8 xl:grid-cols-3">
           <Card>
             <CardHeader>
               <CardTitle>Runs</CardTitle>
@@ -178,7 +178,7 @@ export default function EvalPage({ params }: { params: Promise<{ workspaceId: st
                         </div>
                       ))}
                     </dl>
-                    <div className="overflow-x-auto">
+                    <div className="relative overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead className="text-left text-muted-foreground">
                           <tr>
