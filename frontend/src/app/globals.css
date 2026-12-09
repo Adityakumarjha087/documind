@@ -20,48 +20,120 @@
 }
 
 :root {
-  --background: #fafafa;
-  --foreground: #18181b;
+  /* Light: white + green */
+  --background: #ffffff;
+  --foreground: #052e16;
   --card: #ffffff;
-  --muted: #f4f4f5;
-  --muted-foreground: #5f5f6b;
-  --border: #e4e4e7;
-  --primary: #4f46e5;
+  --glass: rgba(255, 255, 255, 0.72);
+  --muted: #f0fdf4;
+  --muted-foreground: #14532d;
+  --border: #bbf7d0;
+  /* #15803d keeps white button text and green link text above 4.5:1 on white */
+  --primary: #15803d;
   --primary-foreground: #ffffff;
-  --accent: #eef2ff;
+  --accent: #dcfce7;
   --destructive: #dc2626;
   --success: #15803d;
   --warning: #b45309;
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --grid: #ececec;
+  --series-1: #16a34a;
+  --series-2: #0891b2;
+  --series-3: #7c3aed;
+  --series-4: #d97706;
+  --grid: #dcfce7;
+  --shadow-card:
+    0 1px 2px rgba(5, 46, 22, 0.06), 0 4px 12px -2px rgba(22, 163, 74, 0.1),
+    0 16px 32px -12px rgba(5, 46, 22, 0.14);
+  --shadow-card-hover:
+    0 2px 4px rgba(5, 46, 22, 0.06), 0 12px 24px -6px rgba(22, 163, 74, 0.18),
+    0 28px 48px -16px rgba(5, 46, 22, 0.22);
+  --blob-1: rgba(34, 197, 94, 0.22);
+  --blob-2: rgba(16, 185, 129, 0.16);
+  --blob-3: rgba(187, 247, 208, 0.55);
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --card: #131316;
-  --muted: #1d1d22;
-  --muted-foreground: #a1a1aa;
-  --border: #2a2a31;
-  --primary: #818cf8;
-  --primary-foreground: #0b0b10;
-  --accent: #1e1b4b;
+  /* Dark: true black with emerald / cyan / violet accents */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --glass: #0a0a0a;
+  --muted: #111111;
+  --muted-foreground: #a3a3a3;
+  --border: #262626;
+  --primary: #10b981;
+  --primary-foreground: #000000;
+  --accent: rgba(16, 185, 129, 0.14);
   --destructive: #f87171;
-  --success: #4ade80;
+  --success: #34d399;
   --warning: #fbbf24;
-  --series-1: #338ced;
-  --series-2: #e76624;
-  --series-3: #00a888;
-  --series-4: #d28e05;
-  --grid: #2a2a31;
+  --series-1: #10b981;
+  --series-2: #22d3ee;
+  --series-3: #a78bfa;
+  --series-4: #fbbf24;
+  --grid: #262626;
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 8px 24px -12px rgba(0, 0, 0, 0.9);
+  --shadow-card-hover: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 12px 32px -12px rgba(16, 185, 129, 0.18);
+  --blob-1: transparent;
+  --blob-2: transparent;
+  --blob-3: transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Slowly drifting soft glow behind the light theme. Fixed and inset, so it can never cause overflow. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 38rem at 12% 8%, var(--blob-1), transparent 60%),
+    radial-gradient(32rem 32rem at 88% 22%, var(--blob-2), transparent 60%),
+    radial-gradient(44rem 44rem at 50% 105%, var(--blob-3), transparent 65%);
+  background-size: 140% 140%;
+  animation: blob-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%; }
+  50% { background-position: 30% 20%, 70% 30%, 40% 80%; }
+  100% { background-position: 10% 40%, 90% 10%, 60% 90%; }
+}
+
+/* Glassy, layered card that lifts and tilts slightly on hover. */
+.card-3d {
+  background: var(--glass);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  transform: perspective(1200px) rotateX(0) rotateY(0) translateZ(0);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card-3d:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+:root:not(.dark) .card-3d:hover {
+  transform: perspective(1200px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px) translateZ(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  body,
+  .card-3d { transition: none; }
+  :root:not(.dark) .card-3d:hover { transform: none; }
 }
 
 .prose-answer p { margin: 0.4rem 0; }
