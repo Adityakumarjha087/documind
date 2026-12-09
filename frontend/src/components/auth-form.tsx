@@ -90,11 +90,6 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               {isRegister ? "Sign in" : "Create an account"}
             </Link>
           </p>
-          {!isRegister && (
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              Demo: demo@documind.dev / demo-password-123
-            </p>
-          )}
         </CardContent>
       </Card>
     </main>

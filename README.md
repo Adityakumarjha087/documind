@@ -14,10 +14,20 @@ assistant declines to answer when the documents don't cover the question.
 | **App** | [documind-liart-pi.vercel.app](https://documind-liart-pi.vercel.app) |
 | **API docs** | [documind-api-p4fe.onrender.com/docs](https://documind-api-p4fe.onrender.com/docs) |
 | **Health** | [documind-api-p4fe.onrender.com/health](https://documind-api-p4fe.onrender.com/health) |
-| **Demo login** | `demo@documind.dev` / `demo-password-123` |
 
 > Hosted on free tiers (Vercel + Render + Neon Postgres). The backend sleeps after 15 minutes idle, so the
 > first request can take about a minute — open the health link first. Demo limits: offline LLM and hash embeddings; uploaded files are kept in temporary storage.
+
+## Demo account
+
+Sign in to the live app (or a locally seeded stack) with:
+
+| Email | Password |
+|-------|----------|
+| `demo@documind.dev` | `demo-password-123` |
+
+The demo account owns a seeded workspace with company documents, conversations, analytics history
+and an evaluation run.
 
 ## Features
 
