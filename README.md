@@ -1,5 +1,7 @@
 # DocuMind — Enterprise RAG Knowledge Assistant
 
+**Live demo: [documind-liart-pi.vercel.app](https://documind-liart-pi.vercel.app)**
+
 Teams upload documents and chat with them. Every answer cites the exact page and chunk, and the
 assistant declines to answer when the documents don't cover the question.
 
