@@ -1,6 +1,6 @@
 # DocuMind — Enterprise RAG Knowledge Assistant
 
-**Live demo: [documind-liart-pi.vercel.app](https://documind-liart-pi.vercel.app)**
+**Live demo: [documind-liart-pi.vercel.app](https://documind-liart-pi.vercel.app)** · How it works: [WORKFLOW.md](WORKFLOW.md)
 
 Teams upload documents and chat with them. Every answer cites the exact page and chunk, and the
 assistant declines to answer when the documents don't cover the question.
@@ -248,7 +248,8 @@ Interactive OpenAPI docs are served at `/docs`. Main endpoints:
 
 ## What I learned / key engineering decisions
 
-The full log with trade-offs is in [`docs/DECISIONS.md`](docs/DECISIONS.md). Highlights:
+The full log with trade-offs is in [`docs/DECISIONS.md`](docs/DECISIONS.md); the request/data flow and
+components are described in [`WORKFLOW.md`](WORKFLOW.md). Highlights:
 
 - **Hybrid > pure vector.** Dense retrieval missed exact tokens (prices, IDs). Fusing with
   full-text via RRF needs no score calibration and fixed those misses.
